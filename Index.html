@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salades du Monde - Créez Votre Bowl</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4CAF50;
+            --secondary-color: #2E7D32;
+            --accent-color: #FF9800;
+            --bg-color: #f5f9f5;
+            --text-color: #2c3e50;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)) !important;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white !important;
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,0.9) !important;
+            margin-left: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-color) !important;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(76, 175, 80, 0.7), rgba(46, 125, 50, 0.7)), url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1200&h=600&fit=crop') center/cover;
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .btn-primary-custom {
+            background-color: var(--accent-color);
+            border: none;
+            color: white;
+            padding: 12px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary-custom:hover {
+            background-color: #ff8c00;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+            color: white;
+        }
+
+        /* Menu Section */
+        .menu-section {
+            padding: 80px 0;
+            background-color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 3rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-color);
+            margin: 1rem auto 0;
+        }
+
+        .menu-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+        }
+
+        .menu-card-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .menu-card-body {
+            padding: 1.5rem;
+        }
+
+        .menu-card h5 {
+            color: var(--secondary-color);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-card-description {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .menu-card-price {
+            color: white;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 80px 0;
+            background-color: var(--bg-color);
+        }
+
+        .about-img {
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            max-height: 500px;
+            object-fit: cover;
+            width: 100%;
+        }
+
+        .about-text h3 {
+            color: var(--secondary-color);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .about-text p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 80px 0;
+            background-color: white;
+        }
+
+        .form-label {
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+
+        .form-control, .form-select {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 12px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(76, 175, 80, 0.25);
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            color: white;
+            padding: 12px 40px;
+            font-weight: 600;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .social-icons a {
+            display: inline-block;
+            width: 45px;
+            height: 45px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            line-height: 45px;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-5px);
+        }
+
+        footer p {
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .menu-card-img {
+                height: 200px;
+            }
+        }
+    </style>
+
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#home">🥗 Salades du Monde</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#menu">Menu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">À propos de nous</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container h-100">
+            <div class="row align-items-center h-100">
+                <div class="col-12">
+                    <h1>Bienvenue à Salades du Monde</h1>
+                    <p>Composez votre bowl unique avec des ingrédients d'exception provenant des quatre coins du monde</p>
+                    <button class="btn btn-primary-custom" onclick="document.getElementById('menu').scrollIntoView({behavior: 'smooth'})">Découvrir le Menu</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu-section" id="menu">
+        <div class="container">
+            <h2 class="section-title">Notre Menu</h2>
+            <div class="row g-4">
+                <!-- Menu Item 1 -->
+                <div class="col-lg-4 col-md-6 col-sm-12">
+                    <div class="card menu-card">
+                        <img src="https://images.unsplash.com/photo-1495521821757-a1efb6729352?w=400&h=300&fit=crop" alt="Salade Ivoirienne" class="menu-card-img">
+                        <div class="menu-card-body">
+                            <h5 class="card-title">Salade Ivoirienne</h5>
+                            <p class="menu-card-description">Salade fraîche de gombo et mangue, assaisonnée d'une vinaigrette arachide-citron avec légumes croquants.</p>
+                            <div class="menu-card-price">9,99 €</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Menu Item 2 -->
+                <div class="col-lg-4 col-md-6 col-sm-12">
+                    <div class="card menu-card">
+                        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop" alt="Kefta Bowl" class="menu-card-img">
+                        <div class="menu-card-body">
+                            <h5 class="card-title">Kefta Bowl</h5>
+                            <p class="menu-card-description">Kefta grillée marocaine, couscous aux herbes fraîches et légumes rôtis avec sauce chermoula.</p>
+                            <div class="menu-card-price">10,99 €</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Menu Item 3 -->
+                <div class="col-lg-4 col-md-6 col-sm-12">
+                    <div class="card menu-card">
+                        <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=400&h=300&fit=crop" alt="Poulet Grillé & Avocat" class="menu-card-img">
+                        <div class="menu-card-body">
+                            <h5 class="card-title">Poulet Grillé & Avocat</h5>
+                            <p class="menu-card-description">Poulet mariné aux épices, avocat crémeux et salade mesclun avec vinaigrette citron-olive.</p>
+                            <div class="menu-card-price">11,99 €</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Menu Item 4 -->
+                <div class="col-lg-4 col-md-6 col-sm-12">
+                    <div class="card menu-card">
+                        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=300&fit=crop" alt="Poisson Fumé Bowl" class="menu-card-img">
+                        <div class="menu-card-body">
+                            <h5 class="card-title">Poisson Fumé Bowl</h5>
+                            <p class="menu-card-description">Poisson fumé savoureux, riz de lentilles, légumes croquants et sauce méditerranéenne.</p>
+                            <div class="menu-card-price">12,99 €</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Menu Item 5 -->
+                <div class="col-lg-4 col-md-6 col-sm-12">
+                    <div class="card menu-card">
+                        <img src="https://images.unsplash.com/photo-1455619452474-d2be8b1e4e31?w=400&h=300&fit=crop" alt="Tomates & Feta" class="menu-card-img">
+                        <div class="menu-card-body">
+                            <h5 class="card-title">Tomates Cerises & Feta</h5>
+                            <p class="menu-card-description">Tomates juteuses, feta émiettée, herbes fraîches et filet d'huile d'olive extra-vierge.</p>
+                            <div class="menu-card-price">8,99 €</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Menu Item 6 -->
+                <div class="col-lg-4 col-md-6 col-sm-12">
+                    <div class="card menu-card">
+                        <img src="https://images.unsplash.com/photo-1609810319537-4b24b2bab6f3?w=400&h=300&fit=crop" alt="Mangue Fraîche" class="menu-card-img">
+                        <div class="menu-card-body">
+                            <h5 class="card-title">Mangue Ivoirienne</h5>
+                            <p class="menu-card-description">Mangue fraîche tranchée servie nature avec un zeste de citron vert et noix de coco râpée.</p>
+                            <div class="menu-card-price">6,99 €</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <h2 class="section-title">À Propos de Nous</h2>
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=500&h=500&fit=crop" alt="Notre Restaurant" class="about-img">
+                </div>
+                <div class="col-lg-6 about-text">
+                    <h3>Découvrez Notre Histoire</h3>
+                    <p>Salades du Monde est née d'une passion pour les saveurs authentiques provenant de différentes cultures. Depuis sa création, notre restaurant s'engage à servir des plats frais et savoureux, préparés avec les meilleurs ingrédients.</p>
+                    <p>Nous croyons que la nourriture est un pont entre les cultures. Chaque salade que nous créons raconte une histoire d'un pays lointain. Notre équipe de chefs experts combine tradition et innovation pour offrir une expérience culinaire inoubliable.</p>
+                    <p>100% Frais • 100% Personnalisable • 100% Délicieux - Voilà notre promesse à chaque client qui franchit notre porte.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <h2 class="section-title">Nous Contacter</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <form novalidate>
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Votre Nom</label>
+                            <input type="text" class="form-control" id="name" name="name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Votre Email</label>
+                            <input type="email" class="form-control" id="email" name="email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="destination" class="form-label">Destination d'Intérêt</label>
+                            <select class="form-select" id="destination" name="destination" required>
+                                <option value="">-- Sélectionnez un menu --</option>
+                                <option value="ivoirienne">Salade Ivoirienne</option>
+                                <option value="kefta">Kefta Bowl</option>
+                                <option value="poulet">Poulet Grillé & Avocat</option>
+                                <option value="poisson">Poisson Fumé Bowl</option>
+                                <option value="tomates">Tomates & Feta</option>
+                                <option value="mangue">Mangue Ivoirienne</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Votre Message</label>
+                            <textarea class="form-control" id="message" name="message" rows="5" placeholder="Posez-nous votre question..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-submit">Envoyer le Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <h5>Salades du Monde</h5>
+                    <p>Votre destination pour les meilleures salades du monde entier</p>
+                    <div class="social-icons">
+                        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                    <p style="margin-top: 2rem; font-size: 0.9rem;">&copy; 2026 Salades du Monde. Tous droits réservés.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
